@@ -1,0 +1,67 @@
+:root {
+  --bg: #0f1420;
+  --panel: #181f2e;
+  --panel2: #1f2839;
+  --text: #d7deec;
+  --muted: #8593ab;
+  --accent: #5db4ff;
+  --p50: #67d39b;
+  --p99: #ff7a70;
+  --disk: #f2c14e;
+  --log: #b48ef7;
+  --occ: #5db4ff;
+  --q: #ff9d5c;
+  --lock: #ff7a70;
+  --diskq: #f2c14e;
+  --disksvc: #67d39b;
+  --queue: #b48ef7;
+  --pipe: #4fc3f7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.5 -apple-system, "PingFang SC", "Segoe UI", sans-serif;
+}
+header {
+  padding: 16px 24px; background: var(--panel);
+  border-bottom: 1px solid #243049;
+}
+h1 { margin: 0 0 10px; font-size: 18px; }
+h2 { margin: 0 0 12px; font-size: 14px; color: var(--muted); font-weight: 600; }
+.controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+select, button {
+  background: var(--panel2); color: var(--text);
+  border: 1px solid #2c3a55; border-radius: 6px; padding: 6px 10px; font-size: 13px;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.meta { color: var(--muted); font-size: 12px; }
+main {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 24px;
+}
+.card {
+  background: var(--panel); border: 1px solid #243049;
+  border-radius: 10px; padding: 16px;
+}
+.wide { grid-column: 1 / -1; }
+canvas { width: 100%; display: block; }
+.legend { display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.legend.wrap { max-height: 70px; overflow: auto; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.p50 { background: var(--p50); } .p99 { background: var(--p99); }
+.disk { background: var(--disk); } .log { background: var(--log); }
+.occ { background: var(--occ); } .q { background: var(--q); }
+.b-lock { background: var(--lock); } .b-diskq { background: var(--diskq); }
+.b-disksvc { background: var(--disksvc); } .b-queue { background: var(--queue); }
+.b-pipe { background: var(--pipe); }
+.verdict {
+  background: var(--panel2); border-radius: 8px; padding: 12px;
+  white-space: pre-wrap; font-size: 12.5px; margin: 0;
+}
+.loss { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.loss .cell {
+  background: var(--panel2); border-radius: 8px; padding: 10px 12px;
+}
+.loss .num { font-size: 20px; font-weight: 700; }
+.loss .lbl { color: var(--muted); font-size: 12px; }

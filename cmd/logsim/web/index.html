@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>logsim — 日志写路径故障仿真</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>日志写路径故障仿真台</h1>
+  <div class="controls">
+    <label>场景
+      <select id="runSelect"></select>
+    </label>
+    <button id="reload">刷新列表</button>
+    <span id="scenarioMeta" class="meta"></span>
+  </div>
+</header>
+
+<main>
+  <section class="card wide">
+    <h2>请求延迟 vs 磁盘延迟（叠加曲线）</h2>
+    <canvas id="latencyChart" height="260"></canvas>
+    <div class="legend">
+      <span><i class="sw p50"></i>p50 请求延迟</span>
+      <span><i class="sw p99"></i>p99 请求延迟</span>
+      <span><i class="sw disk"></i>磁盘注入延迟</span>
+      <span><i class="sw log"></i>平均日志耗时</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>线程卡在哪里（状态采样分布）</h2>
+    <canvas id="stateChart" height="240"></canvas>
+    <div id="stateLegend" class="legend wrap"></div>
+  </section>
+
+  <section class="card">
+    <h2>日志缓冲区 / 管道占用</h2>
+    <canvas id="occChart" height="240"></canvas>
+    <div class="legend">
+      <span><i class="sw occ"></i>已用 / 容量</span>
+      <span><i class="sw q"></i>磁盘队列深度</span>
+    </div>
+  </section>
+
+  <section class="card wide">
+    <h2>请求延迟构成（每窗口均值，µs）</h2>
+    <canvas id="breakdownChart" height="220"></canvas>
+    <div class="legend wrap">
+      <span><i class="sw b-lock"></i>等锁</span>
+      <span><i class="sw b-diskq"></i>等设备</span>
+      <span><i class="sw b-disksvc"></i>设备服务</span>
+      <span><i class="sw b-queue"></i>异步队列等待</span>
+      <span><i class="sw b-pipe"></i>管道写满</span>
+    </div>
+  </section>
+
+  <section class="card wide">
+    <h2>黑盒诊断（仅依据延迟 + goroutine 栈采样）</h2>
+    <pre id="verdict" class="verdict"></pre>
+  </section>
+
+  <section class="card wide">
+    <h2>日志完整性</h2>
+    <div id="loss" class="loss"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

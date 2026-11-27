@@ -16,3 +16,9 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# logsim run artifacts and binaries
+/out/
+/logsim
+*.img
+*.log
